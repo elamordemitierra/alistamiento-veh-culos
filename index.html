@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Vehículos Alistados</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ Registro de Vehículos Alistados</h1>
+            <p class="subtitle">Sistema de Control de Mantenimiento</p>
+        </header>
+
+        <!-- Sistema de pestañas -->
+        <div class="tab-system">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="operator">👤 Operador</button>
+                <button class="tab-btn" data-tab="admin">⚙️ Administrador</button>
+            </div>
+            <div class="admin-info">
+                <small>💡 <strong>Administrador:</strong> Contraseña requerida para acceder al panel de administración</small>
+            </div>
+        </div>
+
+        <!-- Pestaña de Operador -->
+        <div class="tab-content active" id="operator-tab">
+            <div class="main-content">
+                <!-- Formulario de registro -->
+                <div class="form-section">
+                    <h2>📝 Registrar Vehículo Alistado</h2>
+                    
+                    <form id="vehicleForm" class="vehicle-form">
+                        <div class="form-group">
+                            <label for="operatorName">👤 Nombre del Operador:</label>
+                            <select id="operatorName" name="operatorName" required class="large-select">
+                                <option value="">Seleccione un operador</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicleNumber">🔢 Número del Vehículo:</label>
+                            <input type="number" id="vehicleNumber" name="vehicleNumber" required 
+                                   placeholder="Use el teclado: 40 para busetas, 70 para padrones" class="large-input" min="4001" max="7083">
+                            <div class="number-hint" id="numberHint"></div>
+                            
+                            <!-- Teclado numérico personalizado -->
+                            <div class="numeric-keypad">
+                                <div class="keypad-row">
+                                    <button type="button" class="keypad-btn prefix-btn" data-prefix="40">40</button>
+                                    <button type="button" class="keypad-btn prefix-btn" data-prefix="70">70</button>
+                                </div>
+                                <div class="keypad-row">
+                                    <button type="button" class="keypad-btn number-btn" data-number="0">0</button>
+                                    <button type="button" class="keypad-btn number-btn" data-number="1">1</button>
+                                    <button type="button" class="keypad-btn number-btn" data-number="2">2</button>
+                                    <button type="button" class="keypad-btn number-btn" data-number="3">3</button>
+                                    <button type="button" class="keypad-btn number-btn" data-number="4">4</button>
+                                </div>
+                                <div class="keypad-row">
+                                    <button type="button" class="keypad-btn number-btn" data-number="5">5</button>
+                                    <button type="button" class="keypad-btn number-btn" data-number="6">6</button>
+                                    <button type="button" class="keypad-btn number-btn" data-number="7">7</button>
+                                    <button type="button" class="keypad-btn number-btn" data-number="8">8</button>
+                                    <button type="button" class="keypad-btn number-btn" data-number="9">9</button>
+                                </div>
+                                <div class="keypad-row">
+                                    <button type="button" class="keypad-btn clear-btn" id="clearNumber">🗑️ Limpiar</button>
+                                    <button type="button" class="keypad-btn backspace-btn" id="backspaceNumber">⌫ Borrar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alistDate">📅 Fecha de Alistamiento:</label>
+                            <input type="date" id="alistDate" name="alistDate" required class="large-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observations">📋 Observaciones (opcional):</label>
+                            <textarea id="observations" name="observations" 
+                                      placeholder="Escriba cualquier observación importante" 
+                                      class="large-textarea"></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">✅ Registrar Vehículo</button>
+                    </form>
+                </div>
+
+                <!-- Resumen de registros -->
+                <div class="summary-section">
+                    <h2>📊 Resumen de Registros</h2>
+                    
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <h3>🚌 Busetas Alistadas</h3>
+                            <div class="count" id="busetaCount">0</div>
+                            <p>de 89 disponibles</p>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <h3>🚐 Padrones Alistados</h3>
+                            <div class="count" id="padronCount">0</div>
+                            <p>de 83 disponibles</p>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <h3>👥 Total por Operador</h3>
+                            <div class="count" id="operatorTotal">0</div>
+                            <p>vehículos registrados</p>
+                        </div>
+                    </div>
+
+                    <div class="operator-summary">
+                        <h3>👤 Resumen por Operador</h3>
+                        <div id="operatorList" class="operator-list">
+                            <p class="no-data">No hay registros aún</p>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Lista de vehículos registrados -->
+            <div class="records-section">
+                <h2>📋 Vehículos Registrados Hoy</h2>
+                <div id="vehicleList" class="vehicle-list">
+                    <p class="no-data">No hay vehículos registrados aún</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestaña de Administrador -->
+        <div class="tab-content" id="admin-tab">
+            <div class="admin-dashboard">
+                <!-- Dashboard principal -->
+                <div class="dashboard-header">
+                    <h2>📊 Dashboard de Administración</h2>
+                    <div class="date-selector">
+                        <label for="adminDate">📅 Seleccionar Fecha:</label>
+                        <input type="date" id="adminDate" class="large-input">
+                    </div>
+                </div>
+
+                <!-- Gestión de Operadores -->
+                <div class="operator-management-section">
+                    <h3>👥 Gestión de Operadores</h3>
+                    <div class="operator-management-controls">
+                        <div class="operator-selector-admin">
+                            <select id="adminOperatorSelect" class="large-select">
+                                <option value="">Seleccione un operador</option>
+                            </select>
+                                                         <div class="operator-controls">
+                                 <button type="button" class="operator-btn add-btn" id="addOperatorBtn">➕ Agregar</button>
+                                 <button type="button" class="operator-btn edit-btn" id="editOperatorBtn">✏️ Editar</button>
+                                 <button type="button" class="operator-btn delete-btn" id="deleteOperatorBtn">🗑️ Eliminar</button>
+                             </div>
+                             <div class="work-type-controls">
+                                 <button type="button" class="work-type-btn pinchados-btn" id="pinchadosBtn">🔧 PINCHADOS</button>
+                                 <button type="button" class="work-type-btn mantenimiento-btn" id="mantenimientoBtn">🔨 MANTENIMIENTO</button>
+                                 <button type="button" class="work-type-btn clear-filter-btn" id="clearFilterBtn">🔄 Limpiar Filtro</button>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Podium de operadores -->
+                <div class="podium-section">
+                    <h3>🏆 Podium de Operadores</h3>
+                    <div class="podium" id="podium">
+                        <div class="podium-place second">
+                            <div class="medal">🥈</div>
+                            <div class="operator-name">-</div>
+                            <div class="vehicle-count">0</div>
+                        </div>
+                        <div class="podium-place first">
+                            <div class="medal">🥇</div>
+                            <div class="operator-name">-</div>
+                            <div class="vehicle-count">0</div>
+                        </div>
+                        <div class="podium-place third">
+                            <div class="medal">🥉</div>
+                            <div class="operator-name">-</div>
+                            <div class="vehicle-count">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Otros operadores en recuadros pequeños -->
+                <div class="other-operators-section">
+                    <h3>📊 Otros Operadores</h3>
+                    <div class="other-operators-grid" id="otherOperatorsGrid">
+                        <!-- Los demás operadores se mostrarán aquí en recuadros pequeños -->
+                    </div>
+                </div>
+
+                <!-- Estadísticas detalladas -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>📈 Total de Vehículos</h4>
+                        <div class="stat-number" id="adminTotalVehicles">0</div>
+                        <div class="stat-breakdown">
+                            <span class="buseta-stat">🚌 <span id="adminBusetas">0</span></span>
+                            <span class="padron-stat">🚐 <span id="adminPadrones">0</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h4>👥 Operadores Activos</h4>
+                        <div class="stat-number" id="adminActiveOperators">0</div>
+                        <p>Hoy</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h4>📊 Porcentaje de Flota</h4>
+                        <div class="stat-number" id="adminFleetPercentage">0%</div>
+                        <p>Alistada</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h4>⏰ Promedio por Operador</h4>
+                        <div class="stat-number" id="adminAveragePerOperator">0</div>
+                        <p>Vehículos</p>
+                    </div>
+                </div>
+
+                <!-- Tabla de registros editable -->
+                <div class="records-table-section">
+                    <h3>📋 Registros del Día</h3>
+                    <div class="table-controls">
+                        <button class="action-btn export-btn" id="exportAdmin">📊 Exportar Reporte</button>
+                        <button class="action-btn clear-btn" id="clearDayRecords">🗑️ Eliminar Registros del Día</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="recordsTable" class="records-table">
+                            <thead>
+                                <tr>
+                                    <th>Hora</th>
+                                    <th>Operador</th>
+                                    <th>Vehículo</th>
+                                    <th>Tipo</th>
+                                    <th>Observaciones</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordsTableBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">No hay registros para mostrar</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+    <!-- Modal de confirmación -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>⚠️ Confirmación</h3>
+            <p id="modalMessage"></p>
+            <div class="modal-buttons">
+                <button class="btn-yes" id="confirmYes">Sí, continuar</button>
+                <button class="btn-no" id="confirmNo">Cancelar</button>
+            </div>
+            </div>
+        </div>
+
+    <!-- Modal para editar operadores -->
+    <div id="operatorModal" class="operator-modal">
+        <div class="operator-modal-content">
+            <h3 id="operatorModalTitle">Agregar Operador</h3>
+            <input type="text" id="operatorModalInput" placeholder="Nombre del operador">
+            <div class="operator-modal-buttons">
+                <button class="operator-modal-btn confirm" id="operatorModalConfirm">Confirmar</button>
+                <button class="operator-modal-btn cancel" id="operatorModalCancel">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
